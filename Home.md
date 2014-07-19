@@ -3,6 +3,6 @@ This is the technical documentation of the website code and infrastructure, not 
 
 ## Sections:
 
-[[Basic Structure]]
+### [[Basic Structure]]
 
 
