@@ -6,7 +6,7 @@ The about module/app covers the various webpages for the about  section of the w
 The package contains the following files/folders
 
 * about/admin.py: Registers the about models to the admin for editing.
-* [about/models.py](about_modles): Contains the model classes for the about module.
+* [about/models.py](about_models): Contains the model classes for the about module.
 * about/tests.py: Currently empty. Can contain unit tests associated with the about module.
 * about/urls.py: Standard django urls file. Maps the urls using regex to the associated views.
 * [about/views.py](about_views): Contains the view logic for the webpages in the about section
