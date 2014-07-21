@@ -26,5 +26,5 @@ N/A
 * _EL_: Eligibility Requirements
 * _Y_: Why Joing TBP
 * _UG_: Undergrad Requirements
-* _GR_: Grad Requirements
+* _GR_: Grad Requirements   
 **Text**: A text field with the actual text to display. Supports markdown syntax.
