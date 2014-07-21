@@ -1,7 +1,7 @@
 # Basic Structure
 The website's is built out of a single django project with multiple apps. The project is known as "migweb" while the apps are
 
-* **about**: Contains code relating to the presentation of the About section of the website. The only models are used for presentation of pictures/text in the section.
+* **[[about]]**: Contains code relating to the presentation of the About section of the website. The only models are used for presentation of pictures/text in the section.
 * **corporate**: Contains code relating to the Corporate section. Has models for text presentation as well as the corporate resource guide included in resume book
 * **electees**: Contains code relating to the Electees subsection of the Members section. Contains models for electee groups and resources.
 * **elections**: Contains code relating to officer elections (and the Elections subsection of the members section). Contains models for elections and nominations (not currently used for voting).
