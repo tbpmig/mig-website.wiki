@@ -23,7 +23,7 @@ All functions share the following optional keyword arguments:
 ### Outputs:
 All functions except `get_members` and `get_distribution` output a list of dictionaries with the following keys:
 * _name_: the name of the item/paramter that the distribution is over
-*_num\_members_: the number of members assocated with that parameter
+* _num\_members_: the number of members assocated with that parameter
 
 Some functions (major and shirt size) output a list of dictionaries that also includes the key:
 * _acronym_: the acronym assocated with the given name
