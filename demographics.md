@@ -19,6 +19,7 @@ All functions share the following optional keyword arguments:
 * **only_active**: (default:`False`) if true only those who received active status in the current or previous full term will be included.
 * **only_da**: (default:`False`) if true only those who received distinguished active status in the current or previous full term will be included.
 * **only_pa**: (default:`False`) if true only those who received prestigious active status in the current or previous full term will be included.
+
 ### Outputs:
 All functions except `get_members` and `get_distribution` output a list of dictionaries with the following keys:
 * _name_: the name of the item/paramter that the distribution is over
