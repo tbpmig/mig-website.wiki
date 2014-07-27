@@ -28,17 +28,19 @@ The functions in here are for use in establishing authorization to interact with
    - _Outputs_: The calendar service or `None` if the http object doesn't exist.
 
 ## Event Format
-The format of google calendar events is 
-`event = {
-   'summary': EVENT_NAME,
-   'location': LOCATION,
-    'start': {
-        'dateTime': '2013-10-08T10:00:00.000-07:00',
-        'timeZone': 'America/Detroit'
-    },
-    'end': {
-        'dateTime': '2013-10-08T10:25:00.000-07:00',
-        'timeZone': 'America/Detroit'
-    },
-}`
+The format of google calendar events is as follows, though you shouldn't need to directly interact with it outside of the existing `CalendarEvent` and `EventShift` methods.
+```
+event = {   
+   'summary': EVENT_NAME,  
+   'location': LOCATION,   
+    'start': {   
+        'dateTime': '2013-10-08T10:00:00.000-07:00',   
+        'timeZone': 'America/Detroit'   
+    },   
+    'end': {   
+        'dateTime': '2013-10-08T10:25:00.000-07:00',   
+        'timeZone': 'America/Detroit'   
+    },   
+}
+```  
 
