@@ -6,7 +6,7 @@ The website's is built out of a single django project with multiple apps. The pr
 * **[[electees]]**: Contains code relating to the Electees subsection of the Members section. Contains models for electee groups and resources.
 * **[[elections]]**: Contains code relating to officer elections (and the Elections subsection of the members section). Contains models for elections and nominations (not currently used for voting).
 * **[[event_cal]]**: Contains code relating to the Calendar section. Contains models for events, google calendars, carpools, event photos, etc.
-* **[[fora]]**(dev only): Contains code relating to interactive fora. Still in development.
+* **[[fora]]** (dev only): Contains code relating to interactive fora. Still in development.
 * **[[history]]**: Contains code relating to the Publications section and general history tracking for the organization. Contains models for officer terms, articles, member distinctions, governing documents, project reports, etc.)
 * **[[member_resources]]**: Contains code relating to the Members section. Easily the largest section in terms of pages/views. Contains minimal models: for lists of members (enabling profile creation) and lists of project leaders (enabling associated permissions).
 * **[[mig_main]]**: Contains the code for most of the core and miscellaneous models, such as academic terms, TBP chapters, user/member profiles, officer positions, majors, etc. No associated webpages
