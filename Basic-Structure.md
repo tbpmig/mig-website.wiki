@@ -5,7 +5,7 @@ The website's is built out of a single django project with multiple apps. The pr
 * **corporate**: Contains code relating to the Corporate section. Has models for text presentation as well as the corporate resource guide included in resume book
 * **electees**: Contains code relating to the Electees subsection of the Members section. Contains models for electee groups and resources.
 * **elections**: Contains code relating to officer elections (and the Elections subsection of the members section). Contains models for elections and nominations (not currently used for voting).
-* **event_cal**: Contains code relating to the Calendar section. Contains models for events, google calendars, carpools, event photos, etc.
+* **[[event_cal]]**: Contains code relating to the Calendar section. Contains models for events, google calendars, carpools, event photos, etc.
 * **fora **(dev only): Contains code relating to interactive fora. Still in development.
 * **history**: Contains code relating to the Publications section and general history tracking for the organization. Contains models for officer terms, articles, member distinctions, governing documents, project reports, etc.)
 * **member_resources**: Contains code relating to the Members section. Easily the largest section in terms of pages/views. Contains minimal models: for lists of members (enabling profile creation) and lists of project leaders (enabling associated permissions).
