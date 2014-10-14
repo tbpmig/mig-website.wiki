@@ -11,7 +11,7 @@ A high level grouping of threads. This is intended for grouping topics (New Init
 
 ### Custom methods
 
-** `get_first_threads` **
+`get_first_threads`
 Gets the 9 most recent threads associated with the forum.
 
 ### Fields
@@ -21,12 +21,12 @@ Gets the 9 most recent threads associated with the forum.
 A grouping of topics that would be a self contained discussion, so an individual NI topic (social events, service events, etc.)
 
 ### Custom methods
-**`get_root_message`**
+`get_root_message`
 Each thread has a message that started it to which all subsequent messages are replies (or replies to those replies, or replies to those re...you get the idea). This method gets that first message (or `None` if the thread is somehow empty)
 
 ### Fields
-**title**: The title that will show up in the sidebar to note the thread itself (this is generated from the root message title when it is created).
-**forum**: The forum that this thread belongs to
-**creator**: The member who created the thread by posting the original message.
-**time_created**: When it was created
-**hidden**: Whether or not this thread has been hidden by a moderator.
+**title**: The title that will show up in the sidebar to note the thread itself (this is generated from the root message title when it is created).  
+**forum**: The forum that this thread belongs to  
+**creator**: The member who created the thread by posting the original message.  
+**time_created**: When it was created  
+**hidden**: Whether or not this thread has been hidden by a moderator.  
