@@ -46,5 +46,16 @@ An individual message within a thread
 **creator**: The poster of the message  
 **time_created**: When the message was posted  
 **last_modified**: When the message was last edited (as of 14 Oct, message editing not supported)  
-**score**: Currently unused--**_DELETE_**
+**score**: Currently unused--**_DELETE_**  
 **hidden**: Whether this post (and all replies) has been hidden by a moderator  
+
+## MessagePoint
+The result of up or down voting, used to keep track of who voted which way on which messages.
+
+### Custom Methods
+N/A
+
+### Fields
+**message**: The message that was voted on  
+**user**: The member who did the voting  
+**plus_point**: True if upvote, false otherwise
