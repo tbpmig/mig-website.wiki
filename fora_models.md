@@ -3,7 +3,9 @@ Helper functions not specific to a particular model.
 `get_user_points`: Calculates the points associated with a particular user. This is based on the posts they've created, the number of up and down votes their posts have received, and the number of down votes they themselves have given. Currently the formula is: 2+ (number posts created)+ 2*(number up votes received) - (number of down votes received) - (number of down votes given)
 
 # Models
-The actual backbone of the forum system. Contains:
+The actual backbone of the forum system. 
+
+Contains:  
 1. `Forum`  
 2. `ForumTread`  
 3. `ForumMessage`  
