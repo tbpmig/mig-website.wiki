@@ -4,10 +4,10 @@ Helper functions not specific to a particular model.
 
 # Models
 The actual backbone of the forum system. Contains:
-1. `Forum`
-2. `ForumTread`
-3. `ForumMessage`
-4. `MessagePoint`
+1. `Forum`  
+2. `ForumTread`  
+3. `ForumMessage`  
+4. `MessagePoint`  
 
 ## Forum
 A high level grouping of threads. This is intended for grouping topics (New Initiatives Ideas, Meta, Long-Term Vision, etc.)
