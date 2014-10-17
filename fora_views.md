@@ -21,4 +21,4 @@
 
 `get_thread_page`: Ajax method that gets the threads associated with the given thread page for a forum. Each page has 9 threads. Sends back html to update the forward and back buttons appropriately.
 
-`add_comment`: Adds a comment to a particular message in a thread (possibly the root). Uses the generic_form template.
+`add_comment`: Adds a comment (`ForumMessage`) to a particular message in a thread, or possibly a new thread. Uses the generic_form template. If this is called from the `create_thread` method where the in_reply_to argument is set to `None` it will then create a new thread to associate the message with.
