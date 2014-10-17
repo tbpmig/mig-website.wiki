@@ -1,5 +1,8 @@
 # [[Basic Structure]]
 
+##Consistent Functionality
+1. [[common views features]]
+## Specific Apps
 1. [about](about)
 2. [[corporate]]
 3. [[electees]]
