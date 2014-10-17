@@ -1,4 +1,6 @@
-# View Functions
+# fora/views.py
+
+## View Functions
 `index`: the landing page for the fora. Shows the most recently created thread.
 
 `view_thread`: Shows a particular thread (by thread_id) along with a form to submit a comment. (Must be a member and logged in to comment).
