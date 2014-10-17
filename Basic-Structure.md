@@ -1,5 +1,12 @@
 # Basic Structure
-The website's is built out of a single django project with multiple apps. The project is known as "migweb" while the apps are
+The website's is built out of a single django project with multiple apps. 
+
+## Functionality consistent across apps
+There are a number of project standards which are consistent across the various apps.
+* **[[Common views features]]**: Logic that is the same regardless of app
+
+## Specific apps
+The project is known as "migweb" while the apps are
 
 * **[[about]]**: Contains code relating to the presentation of the About section of the website. The only models are used for presentation of pictures/text in the section.
 * **[[corporate]]**: Contains code relating to the Corporate section. Has models for text presentation as well as the corporate resource guide included in resume book
