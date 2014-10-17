@@ -11,4 +11,6 @@ This folder contains the templates for the about section. Details about each tem
 
 `leadership.html`: Shows officers for a given term. Assembles the officers and chairs into teams and shows the profile for each. Does the same for advisors. The individual profiles are actually populated through ajax. (**TODO**: Show committees).
 
+
+
 `officer.html`: The html template for the officer/chair/advisor profiles.
