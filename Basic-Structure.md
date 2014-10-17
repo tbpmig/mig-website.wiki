@@ -20,3 +20,4 @@ The project is known as "migweb" while the apps are
 * **[[outreach]]**: Mostly code for the Outreach section of the website. Most models are in support of that, also contains models for MindSET module resources and for submitting tutoring hours.
 * **[[requirements]]**: Contains code relating to member requirements and progress tracking. Also semester types. No associated webpages.
 
+In addition, the root project folder is structured much like an app and is [[migweb]].
