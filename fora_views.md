@@ -20,3 +20,5 @@
 `withdraw_downvote`: Ajax method which undoes giving an downvote to the comment. Same as `withdraw_upvote` for negative `MessagePoint`s.
 
 `get_thread_page`: Ajax method that gets the threads associated with the given thread page for a forum. Each page has 9 threads. Sends back html to update the forward and back buttons appropriately.
+
+`add_comment`: Adds a comment to a particular message in a thread (possibly the root). Uses the generic_form template.
