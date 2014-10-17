@@ -1,6 +1,6 @@
 # [[Basic Structure]]
 
-1. [[about]]
+1. [about](about)
 2. [[corporate]]
 3. [[electees]]
 4. [[elections]]
@@ -12,3 +12,5 @@
 10. [[mig_main]]
 11. [[outreach]]
 12. [[requirements]]
+
+# [[Development Workflow]]
