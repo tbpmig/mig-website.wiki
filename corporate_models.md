@@ -11,7 +11,7 @@ N/A
 ### Fields:
 **section**: A choice field that determines which block of text this is. Choices are
 * _OP_: Corporate Involvement Opportunities
-* _CT_:Contact Info  
+* _CT_: Contact Info  
 * _OT_: Other  
 
 **text**: A text field that contains the actual text for display (rendered using Markdown).   
