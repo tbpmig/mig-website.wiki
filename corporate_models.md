@@ -13,6 +13,7 @@ N/A
 * _OP_: Corporate Involvement Opportunities
 * _CT_:Contact Info  
 * _OT_: Other  
+
 **text**: A text field that contains the actual text for display (rendered using Markdown).   
 
 ## CorporateResourceGuide
@@ -22,6 +23,6 @@ A wrapper for a file for the TBP corporate resource guide.
 N/A
 
 ### Fields:
-**active**: A boolean field used to specify if this guide is active (used in the resume zips) or not.
-**name**: The name of the resource guide.  
+**active**: A boolean field used to specify if this guide is active (used in the resume zips) or not.  
+**name**: The name of the resource guide.   
 **resource_guide**: The actual file itself. A pdf file field.
