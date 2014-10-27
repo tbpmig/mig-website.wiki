@@ -5,6 +5,7 @@
     
 `update_resume_zips`: Compiles the resumes and creates the zip files.(**TODO:** Move this and the previous to models or utility or something)
     
+## View functions
 `index`: Corporate landing page. Shows the corporate involvement text.
       
 `resumes`: Secondary external page from corporate. Allows downloading the resume zip files.
