@@ -10,4 +10,4 @@ The package contains the following files/folders
 * corporate/tests.py: Currently empty. Can contain unit tests associated with the corporate module.
 * corporate/urls.py: Standard django urls file. Maps the urls using regex to the associated views.
 * [corporate/views.py](corporate_views): Contains the view logic for the webpages in the corporate section
-* [corporate/templates/corporate/](corporate_templates): Contains the templates for displaying the webpages in the corporatesection.
+* [corporate/templates/corporate/](corporate_templates): Contains the templates for displaying the webpages in the corporate section.
