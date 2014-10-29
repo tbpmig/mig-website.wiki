@@ -25,4 +25,4 @@ An electee group/team. Links together the leaders, members, and other attributes
 **term**: The `AcademicTerm` in which the team was active
 
 
-**TODO **: Continue here
+**TODO**: Continue here
