@@ -13,7 +13,7 @@ An electee group/team. Links together the leaders, members, and other attributes
 `get_current_leaders`: A class method which gets all of the leaders for the groups for the current term  
 `add_threshold_attendance_points`: Wrapper that calls `add_group_threshold_pts` for the given team.  
 `sum_group_points`: Tallies up the group points from group events and saves the value into the point field.  
-`get_points`: Adds up points and returns the value
+`get_points`: Adds up points and returns the value  
 `get_ranking`: Determines the number of teams with more points than this one to get the team's ranking
 
 ### Fields:
