@@ -24,8 +24,6 @@ An electee group/team. Links together the leaders, members, and other attributes
 **term**: The `AcademicTerm` in which the team was active
 
 
-**TODO**: Continue here
-
 ## ElecteeGroupEvent
 Used for keeping track of points for the competition. These objects tie together a group for what they are getting points for and if it is associated with a calendar event or not.
 
@@ -38,26 +36,28 @@ N/A
 **points**: How many points  
 **related_event_id**: If the points are for threshold attendance at events, then store that event's id here.  
    
-class ElecteeResourceType(models.Model):
-    name = models.CharField(max_length = 128)
-    is_packet = models.BooleanField(default=False)
+## ElecteeResourceType
+Allows there to be a variety of categories of electee resources. Notes whether or not the one in question is a packet.
 
-    def __unicode__(self):
-        return self.name
+### Custom Methods
+N/A
 
-class ElecteeResource(models.Model):
-    resource_type = models.ForeignKey(ElecteeResourceType)
-    term = models.ForeignKey('mig_main.AcademicTerm')
+### Fields
+**name**: The name of the type of resource    
+**is_packet**: `True` if the resource type is a packet (compilation).  
 
-    resource_file          = ContentTypeRestrictedFileField(
-        upload_to='electee_resources',
-        content_types=pdf_types,
-        max_upload_size=104857600,
-        blank=False
-    )
 
-    def __unicode__(self):
-        return str(self.resource_type)+' for '+str(self.term)
+## ElecteeResource
+The actual electee resources whic display on the electee landing page.
+
+### Custom Methods
+N/A
+
+### Fields
+**resource_type**: A reference to the type of resource (`ElecteeResourceType`)  
+**term**: The `AcademicTerm` for which the resource is used.  
+**resource_file**: The actual resource itself (pdf file)
+
 
 class EducationalBackgroundForm(models.Model):
     degree_type=models.CharField(max_length = 16)
