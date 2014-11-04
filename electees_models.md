@@ -83,18 +83,23 @@ N/A
 **degree_start_date**: The date the degree pursuit began.    
 **degree_end_date**: The date the degree was conferred.  
 
-class SurveyPart(models.Model):
-    VISIBILITY_OPTIONS = (
-        ('E','Fellow Electees'),
-        ('A','Active Members'),
-        ('M','All Members'),
-        ('R','Only Admins/VPs'),
-    )
-    title = models.CharField(max_length=128)
-    number_of_required_questions = models.PositiveSmallIntegerField(blank=True,null=True)
-    display_order = models.PositiveSmallIntegerField(default=1)
-    visibility = models.CharField(max_length=1,choices=VISIBILITY_OPTIONS, default='R')
-    instructions = models.TextField(blank=True,null=True)
+## SurveyPart
+Each electee survey is comprised of multiple parts, each part has questions. This is the class that defines what constitutes a survey part.
+
+### Custom Methods
+N/A
+
+### Fields
+**title**: The name of the part  
+**number_of_required_questions**: Surveys can require that x of y questions be answered within a particular part. This allows x to be specified. If all questions are required, simply leave this blank.  
+**display_order**: The order the parts will be displayed in. Lower numbers are displayed first.  
+**visibility**: Who can see the answers to the questions in a particular part. Choices:
+* E: Other electees (and admins)  
+* A: Any active member  
+* M: Any active member or electee  
+* R: Only admins
+    
+**instructions**: Any additional instructions for the part.
    
 class SurveyQuestion(models.Model):
     short_name = models.CharField(max_length=64)
