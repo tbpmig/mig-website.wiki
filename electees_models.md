@@ -59,18 +59,29 @@ N/A
 **resource_file**: The actual resource itself (pdf file)
 
 
-class EducationalBackgroundForm(models.Model):
-    degree_type=models.CharField(max_length = 16)
-    member = models.ForeignKey('mig_main.MemberProfile')
-    term = models.ForeignKey('mig_main.AcademicTerm')
+## EducationalBackgroundForm
+Graduate student electees need to provide their educational history. This is that history.
 
-class BackgroundInstitution(models.Model):
-    form = models.ForeignKey(EducationalBackgroundForm)
-    name = models.CharField(max_length=128,verbose_name='Institution Name')
-    degree_type = models.CharField(max_length = 16)
-    major = models.CharField(max_length = 128)
-    degree_start_date = models.DateField()
-    degree_end_date = models.DateField()
+### Custom Methods
+N/A
+
+### Fields
+**degree_type**: The type of degree (MSE, BSE, PhD, etc.) currently being pursued (text field)  
+**member**: The member (`MemberProfile`) that has the degree  
+**term**: The `AcademicTerm` the form is filled out  
+
+## BackgroundInstitution 
+Within the educational background form, there are various degrees from potentially many institutions. This is the model for each of the previous degrees a person has earned.
+### Custom Methods
+N/A
+
+### Fields
+**form**: The `EducationalBackgroundForm` this is related to.  
+**name**: The name of the institution the degree is from  
+**degree_type**: The type of degree (BSE, Ph.D. etc) this is.  
+**major**: The major that the degree was in  
+**degree_start_date**: The date the degree pursuit began.    
+**degree_end_date**: The date the degree was conferred.  
 
 class SurveyPart(models.Model):
     VISIBILITY_OPTIONS = (
@@ -84,29 +95,7 @@ class SurveyPart(models.Model):
     display_order = models.PositiveSmallIntegerField(default=1)
     visibility = models.CharField(max_length=1,choices=VISIBILITY_OPTIONS, default='R')
     instructions = models.TextField(blank=True,null=True)
-    def __unicode__(self):
-        return self.title
-    def __gt__(self,part2):
-        if not hasattr(part2,'display_order') or not hasattr(part2,'id'):
-            return True
-        if self.display_order > part2.display_order:
-            return True
-        if (self.display_order == part2.display_order) and self.id > part2.id:
-            return True
-        return False
-    
-    def __lt__(self,part2):
-        if not hasattr(part2,'display_order') or not hasattr(part2,'id'):
-            return False
-        if self.display_order < part2.display_order:
-            return True
-        if (self.display_order == part2.display_order) and self.id < part2.id:
-            return True
-        return False
-    def __le__(self,part2):
-        return not self > part2
-    def __ge__(self,part2):
-        return not self < part2
+   
 class SurveyQuestion(models.Model):
     short_name = models.CharField(max_length=64)
     text = models.TextField()
@@ -123,17 +112,12 @@ class SurveyAnswer(models.Model):
     submitter = models.ForeignKey('mig_main.MemberProfile')
     answer = models.TextField()
     
-    def __unicode__(self):
-        return self.submitter.uniqname+'\'s answer to '+unicode(self.question)
-        
 class ElecteeInterviewSurvey(models.Model):
     term = models.ForeignKey('mig_main.AcademicTerm')
     questions= models.ManyToManyField(SurveyQuestion)
     due_date = models.DateField()
     instructions = models.TextField(blank=True,null=True)
-    def __unicode__(self):
-        return 'Electee Survey for '+unicode(self.term)
-       
+     
     def check_if_electee_completed(self,electee):
         parts = SurveyPart.objects.filter(surveyquestion__in=self.questions.all()).distinct()
         completed = True
