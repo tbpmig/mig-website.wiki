@@ -101,53 +101,71 @@ N/A
     
 **instructions**: Any additional instructions for the part.
    
-class SurveyQuestion(models.Model):
-    short_name = models.CharField(max_length=64)
-    text = models.TextField()
-    part = models.ForeignKey(SurveyPart)
-    max_words = models.PositiveSmallIntegerField(blank=True,null=True)
-    display_order = models.PositiveSmallIntegerField(default=1)
+## SurveyQuestion
+A question associated with a survey part. 
+
+### Custom Methods
+N/A
+
+### Fields
+**short_name**: A err short...name... for the question. Basically a title  
+**text**: The actual question text  
+**part**: The `SurveyPart` where the question belongs.  
+**max_words**: The word limit (max) for the question. No minimum exists because electees can continue working on the survey in pieces.  
+**display_order**: A way to specify the order in which questions are shown. Lower numbers first   
     
-    def __unicode__(self):
-        return self.short_name+'('+unicode(self.part)+')'
-        
-class SurveyAnswer(models.Model):
-    term = models.ForeignKey('mig_main.AcademicTerm')
-    question = models.ForeignKey(SurveyQuestion)
-    submitter = models.ForeignKey('mig_main.MemberProfile')
-    answer = models.TextField()
     
-class ElecteeInterviewSurvey(models.Model):
-    term = models.ForeignKey('mig_main.AcademicTerm')
-    questions= models.ManyToManyField(SurveyQuestion)
-    due_date = models.DateField()
-    instructions = models.TextField(blank=True,null=True)
-     
-    def check_if_electee_completed(self,electee):
-        parts = SurveyPart.objects.filter(surveyquestion__in=self.questions.all()).distinct()
-        completed = True
-        for part in parts:
-            num_req = part.number_of_required_questions
-            part_answers = SurveyAnswer.objects.filter(submitter=electee,term=self.term,question__part=part).count()
-            if (not num_req is None) and part_answers < num_req:
-                return False
-        if not electee.resume:
-            return False
-        return True
-        
-class ElecteeInterviewFollowup(models.Model):
+## SurveyAnswer
+An electee's answer to a particular survey question.
+
+### Custom Methods
+N/A
+
+### Fields
+**term**: The `AcademicTerm` in which the answer was given  
+**question**: The `SurveyQuestion` being answered  
+**submitter**: The electee (`MemberProfile`) who answered the question.  
+**answer**: The answer itself.  
+    
+##ElecteeInterviewSurvey
+A semester's instantiation of the survey/questionnaire.
+
+### Custom Methods
+`check_if_electee_completed`: For the given electee (`MemberProfile`), goes through each part and sees if the electee filled out all of the required questions and if they filled out enough questions within each part
+
+### Fields
+**term**: The `AcademicTerm` for the survey  
+**questions**: A listing of the questions used in a given term. This allows questions to be persisted but not necessarily used.  
+**due_date**:The date the survey is due  
+**instructions**: Any additional instructions for the survey as a whole  
+             
+## ElecteeInterviewFollowup 
+A form for interviewers to fill out assessing how the interviewee did.
     RECOMMENDATION_CHOICES = (
         ('Y','Recommend'),
         ('M','Not Sure'),
         ('N','Do not recommend'),
     )
+### Custom Methods
+N/A
+
+### Fields    
+**language_barrier**: `True` if the electee had a language barrier  
+**recommendation**: The recommendation given by the interviewer:  
+* Y: Recommend  
+* M: Not sure  
+* N: Do not recommend  
+
+**comments**: Optional comments  
+**member**: The active member (`MemberProfile`) filling out the follow-up  
+**interview**: The `InterviewShift` where the interview took place (this is where the electee is determined from)
     
-    language_barrier = models.BooleanField(default=False)
-    recommendation = models.CharField(max_length=1,choices=RECOMMENDATION_CHOICES)
-    comments = models.TextField(blank=True)
-    member =models.ForeignKey('mig_main.MemberProfile')
-    interview = models.ForeignKey('event_cal.InterviewShift')
-    
-class ElecteeProcessVisibility(models.Model):
-    term = models.ForeignKey('mig_main.AcademicTerm',unique=True)
-    followups_visible = models.BooleanField(default=False)
+## ElecteeProcessVisibility
+A way to specify for a term additional visibility options for various parts of the electee process. Basically a bunch of true/false fields. Currently just for interview followups but may be expanded.
+
+### Custom Methods
+N/A
+
+### Fields
+**term**: The `AcademicTerm` the visibility is for  
+**followups_visible**: `True` if followups should be visible to all actives
