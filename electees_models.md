@@ -141,11 +141,7 @@ A semester's instantiation of the survey/questionnaire.
              
 ## ElecteeInterviewFollowup 
 A form for interviewers to fill out assessing how the interviewee did.
-    RECOMMENDATION_CHOICES = (
-        ('Y','Recommend'),
-        ('M','Not Sure'),
-        ('N','Do not recommend'),
-    )
+
 ### Custom Methods
 N/A
 
