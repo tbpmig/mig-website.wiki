@@ -18,248 +18,27 @@
    
 `submit_background_form`: Grad electees are required to submit an educational background form for nationals. This page allows them to do that.
   
-def edit_electee_resources(request):
-    if not Permissions.can_manage_electee_progress(request.user):
-        request.session['error_message']='You are not authorized to edit electee resources.'
-        return redirect('electees:view_electee_groups')
-    ResourceFormSet = modelformset_factory(ElecteeResource,exclude=('term',),can_delete=True)
-    term =AcademicTerm.get_current_term()
-    if request.method =='POST':
-        formset = ResourceFormSet(request.POST,request.FILES,prefix='resources',queryset=ElecteeResource.objects.filter(term=term))
-        if formset.is_valid():
-            instances=formset.save(commit=False)
-            for obj in formset.deleted_objects:
-                obj.delete()
-            for instance in instances:
-                instance.term=term
-                instance.save()
-            request.session['success_message']='Electee resources updated successfully'
-            return redirect('electees:view_electee_groups')
-        else:
-            request.session['error_message']='Form is invalid. Please correct the noted errors.'
-    else:
-        formset = ResourceFormSet(prefix='resources',queryset=ElecteeResource.objects.filter(term=term))
-    template = loader.get_template('generic_formset.html')
-    context_dict = {
-        'formset':formset,
-        'prefix':'resources',
-        'has_files':True,
-        'submit_name':'Update Electee Resources',
-        'form_title':'Update/Add/Remove Electee Resources for %s'%(unicode(term)),
-        'help_text':'These are the full packets and their constituent parts. If you need a part that isn\'t listed here, contact the web chair.',
-        'can_add_row':True,
-        'base':'electees/base_electees.html',
-        }
-    context_dict.update(get_common_context(request))
-    context_dict.update(get_permissions(request.user))
-    context = RequestContext(request, context_dict)
-    return HttpResponse(template.render(context))
+`edit_electee_resources`: Where the VP, et al. can edit or add electee resources (files) for the current semester.
     
-def manage_survey(request):
-    if not Permissions.can_manage_electee_progress(request.user):
-        request.session['error_message']='You are not authorized to edit the electee survey.'
-        return redirect('electees:view_electee_groups')
-        
-    template = loader.get_template('electees/manage_survey.html')
-    term = AcademicTerm.get_current_term()
-    current_survey = ElecteeInterviewSurvey.objects.filter(term = term)
-    survey_exists = current_survey.exists()
-    if survey_exists:
-        survey_has_q = current_survey[0].questions.all().exists()
-    else:
-        survey_has_q = False
-    context_dict = {
-        'survey_exists':survey_exists,
-        'parts_exist':SurveyPart.objects.all().exists(),
-        'questions_exist':SurveyQuestion.objects.all().exists(),
-        'survey_has_questions':survey_has_q,
-        }
-    context_dict.update(get_common_context(request))
-    context_dict.update(get_permissions(request.user))
-    context = RequestContext(request, context_dict)
-    return HttpResponse(template.render(context))
-def edit_survey_for_term(request,term_id):
-    if not Permissions.can_manage_electee_progress(request.user):
-        request.session['error_message']='You are not authorized to edit the electee survey.'
-        return redirect('electees:view_electee_groups')
-    SurveyForm = modelform_factory(ElecteeInterviewSurvey,exclude=('term','questions'))
-    term = get_object_or_404(AcademicTerm,id=term_id)
-    current_surveys = ElecteeInterviewSurvey.objects.filter(term = term)
-    prefix='survey'
-    if current_surveys.exists():
-        current_survey=current_surveys[0]
-        existed=True
-    else:
-        current_survey = ElecteeInterviewSurvey(term=term)
-        existed = False
-    if request.method =='POST':
-        form = SurveyForm(request.POST,prefix=prefix,instance=current_survey)
-        if form.is_valid():
-            form.save()
-            request.session['success_message']='Electee interview survey updated successfully'
-            return redirect('electees:manage_survey')
-        else:
-            request.session['error_message']='Form is invalid. Please correct the noted errors.'
-    else:
-        form = SurveyForm(prefix=prefix,instance=current_survey)
-    template = loader.get_template('generic_form.html')
-    verb = 'Update' if existed else 'Add'
-    context_dict = {
-        'form':form,
-        'prefix':prefix,
-        'has_files':False,
-        'submit_name':'Update Electee Survey',
-        'form_title':verb+' Electee Interview Survey for %s'%(unicode(term)),
-        'help_text':'This is the meta survey object that will group the questions for a particular term.',
-        'base':'electees/base_electees.html',
-        'dp_ids':['id_survey-due_date'],
-        'back_button':{'link':reverse('electees:manage_survey'),'text':'To Survey Manager'},
-        }
-    context_dict.update(get_common_context(request))
-    context_dict.update(get_permissions(request.user))
-    context = RequestContext(request, context_dict)
-    return HttpResponse(template.render(context))
-
-def edit_survey(request):
-    return redirect('electees:edit_survey_for_term',AcademicTerm.get_current_term().id)
+`manage_survey`: The landing page for editing the semester's survey/questionnaire.
     
-def edit_survey_parts(request):
-    if not Permissions.can_manage_electee_progress(request.user):
-        request.session['error_message']='You are not authorized to edit the electee survey.'
-        return redirect('electees:view_electee_groups')
-    SurveyPartFormSet = modelformset_factory(SurveyPart)
-    prefix='surveyparts'
-   
-    if request.method =='POST':
-        formset = SurveyPartFormSet(request.POST,prefix=prefix,queryset=SurveyPart.objects.all())
-        if formset.is_valid():
-            formset.save()
-            request.session['success_message']='Electee interview survey parts updated successfully'
-            return redirect('electees:manage_survey')
-        else:
-            request.session['error_message']='Form is invalid. Please correct the noted errors.'
-    else:
-        formset = SurveyPartFormSet(prefix=prefix,queryset=SurveyPart.objects.all())
-    template = loader.get_template('generic_formset.html')
-    context_dict = {
-        'formset':formset,
-        'prefix':prefix,
-        'has_files':False,
-        'can_add_row':True,
-        'submit_name':'Update Electee Survey Parts',
-        'form_title':'Update Electee Interview Survey Parts',
-        'help_text':'Add or edit the different parts of the survey. Questions will be associated with a particular part. Only those parts that have questions which appear in a given survey will be included in that survey. There should be no need to remove survey parts. If all questions in a part are required, leave that field blank.',
-        'base':'electees/base_electees.html',
-        'back_button':{'link':reverse('electees:manage_survey'),'text':'To Survey Manager'},
-        }
-    context_dict.update(get_common_context(request))
-    context_dict.update(get_permissions(request.user))
-    context = RequestContext(request, context_dict)
-    return HttpResponse(template.render(context))
+`edit_survey_for_term`: Where the meta data for the survey can be edited. Mostly just due date and instructions.
     
-def edit_survey_questions(request):
-    if not Permissions.can_manage_electee_progress(request.user):
-        request.session['error_message']='You are not authorized to edit the electee survey.'
-        return redirect('electees:view_electee_groups')
-    SurveyQuestionFormSet = modelformset_factory(SurveyQuestion)
-    prefix='surveyquestions'
-   
-    if request.method =='POST':
-        formset = SurveyQuestionFormSet(request.POST,prefix=prefix,queryset=SurveyQuestion.objects.all())
-        if formset.is_valid():
-            formset.save()
-            request.session['success_message']='Electee interview survey questions updated successfully'
-            return redirect('electees:manage_survey')
-        else:
-            request.session['error_message']='Form is invalid. Please correct the noted errors.'
-    else:
-        formset = SurveyQuestionFormSet(prefix=prefix,queryset=SurveyQuestion.objects.all())
-    template = loader.get_template('generic_formset.html')
-    context_dict = {
-        'formset':formset,
-        'prefix':prefix,
-        'has_files':False,
-        'can_add_row':True,
-        'submit_name':'Update Electee Survey Questions',
-        'form_title':'Update Electee Interview Survey Questions',
-        'help_text':'Add or edit the different questions for the survey. Questions will only be displayed if they are added to the current survey. There should be no need to remove survey parts. If there is no word limit for a question, leave that field blank.',
-        'base':'electees/base_electees.html',
-        'back_button':{'link':reverse('electees:manage_survey'),'text':'To Survey Manager'},
-        }
-    context_dict.update(get_common_context(request))
-    context_dict.update(get_permissions(request.user))
-    context = RequestContext(request, context_dict)
-    return HttpResponse(template.render(context))
-
-def add_survey_questions_for_term(request,term_id):
-    if not Permissions.can_manage_electee_progress(request.user):
-        request.session['error_message']='You are not authorized to edit the electee survey.'
-        return redirect('electees:view_electee_groups')
-    term = get_object_or_404(AcademicTerm,id=term_id)
-    current_surveys = ElecteeInterviewSurvey.objects.filter(term = term)
-    prefix='survey'
-    if current_surveys.exists():
-        current_survey=current_surveys[0]
-        existed=True
-    else:
-        raise Http404
-
-    if request.method =='POST':
-        form = AddSurveyQuestionsForm(request.POST,prefix=prefix,instance=current_survey)
-        if form.is_valid():
-            form.save()
-            request.session['success_message']='Electee survey questions updated successfully'
-            return redirect('electees:manage_survey')
-        else:
-            request.session['error_message']='Form is invalid. Please correct the noted errors.'
-    else:
-        form = AddSurveyQuestionsForm(prefix=prefix,instance=current_survey)
-    template = loader.get_template('generic_form.html')
-    verb = 'Update' if existed else 'Add'
-    context_dict = {
-        'form':form,
-        'prefix':prefix,
-        'has_files':False,
-        'submit_name':'Update Electee Survey Questions',
-        'form_title':verb+' Electee Survey Questions for %s'%(unicode(term)),
-        'help_text':'Add questions for the particular term\'s survey.',
-        'base':'electees/base_electees.html',
-        'back_button':{'link':reverse('electees:manage_survey'),'text':'To Survey Manager'},
-        }
-    context_dict.update(get_common_context(request))
-    context_dict.update(get_permissions(request.user))
-    context = RequestContext(request, context_dict)
-    return HttpResponse(template.render(context))    
-
-def add_survey_questions(request):
-    return redirect('electees:add_survey_questions_for_term',AcademicTerm.get_current_term().id)
+`edit_survey`: Convenience view to `edit_survey_for_term` for the current term.
+    
+`edit_survey_parts`: Where the parts of the survey (`SurveyPart`: name, number of required questions, instructions) can be edited.
+       
+`edit_survey_questions`: Where `SurveyQuestion`s can be added/edited
+    
+`add_survey_questions_for_term`: Existing `SurveyQuestion` records/objects can be added to the survey for the given term.
+    
+`add_survey_questions`:Convenience view to `add_survey_questions_for_term` for current term
     
     
-def preview_survey_for_term(request,term_id):
-    if not Permissions.can_manage_electee_progress(request.user):
-        request.session['error_message']='You are not authorized to preview the electee survey.'
-        return redirect('electees:view_electee_groups')
-    term = get_object_or_404(AcademicTerm,id=term_id)
-    current_surveys = ElecteeInterviewSurvey.objects.filter(term = term)
-    if current_surveys.exists():
-        current_survey=current_surveys[0]
-        existed=True
-    else:
-        raise Http404
-        
-    template = loader.get_template('electees/preview_survey.html')
-    context_dict = {
-        'real_form':False,
-        'questions':current_survey.questions.all(),
-    }
-    context_dict.update(get_common_context(request))
-    context_dict.update(get_permissions(request.user))
-    context = RequestContext(request, context_dict)
-    return HttpResponse(template.render(context)) 
-    
-def preview_survey(request):
-    return redirect('electees:preview_survey_for_term',AcademicTerm.get_current_term().id)
- 
+`preview_survey_for_term`: Previews a given semester's survey. **Likely obsolete**
+       
+`preview_survey`:Previews this semester's survey. **Likely obsolete**
+  
 def complete_survey_for_term(request,term_id):
     if not Permissions.can_complete_electee_survey(request.user):
         request.session['error_message']='You are not authorized to preview the electee survey.'
