@@ -54,8 +54,3 @@
     
     
 `view_interview_follow_up_table`: Shows a table of all of the interview follow-ups for a particular semester. Color codes the cells based on whether that interviewer gave that electee a recommendation or not.
-
-    context_dict.update(get_common_context(request))
-    context_dict.update(get_permissions(request.user))
-    context = RequestContext(request, context_dict)
-    return HttpResponse(template.render(context))    
