@@ -52,27 +52,35 @@ These represent the contacts for the corporate relations program. This class is 
 `-email_contact(CompanyContact)`: Creates an email to the provided contact. Returns a tuple that can be used with `send_mass_mail`.
 
 ## CorporateResourceGuide
-A wrapper for a file for the TBP corporate resource guide. 
+A Django model for keeping track of the corporate resource guide pdf.  
+
+Instances of this class keep track of the currently used, and all previous versions, of the corporate resource guide. The active version of this guide is used in mass emails, in resume zip files, and in other corporate activities.
+
 
 ### Custom methods:
 N/A
 
 ### Attributes:
-**active**: A boolean field used to specify if this guide is active (used in the resume zips) or not.  
-**name**: The name of the resource guide.   
-**resource_guide**: The actual file itself. A pdf file field.
+**active**: Boolean Field. `True `if the resource guide object is the currently active one that should be included in emails and resume zip files.   
+**name**:Character Field. Maximum Length: 64. The name of the resource guide. Used to create the file name in the email and the resume zips.    
+**resource_guide**: PDF File Field. The pdf file that is the resource guide.  
 
 
 ## CorporateTextField
-Contains the text for the corporate page. Can select a section and add text for it so that  editing of html is not required. No new records should need be added, instead the existing ones can be edited so that there is one and only one entry per section type.
+Allows customization of the corporate resources landing page.  
+
+The Corporate landing page is broken up into sections where the text may be provided by the Corporate Relations Officer. These sections are provided in instances of this class. Only one instance of this model may exist for a particular section.  
+
+The section "Other" is not used at this time and is reserved for future expansion.
+
 
 ### Custom methods:
 N/A
 
 ### Attributes:
-**section**: A choice field that determines which block of text this is. Choices are
+**section**: Choice Field. The section of the corporate relations landing page where the text belongs.
 * `OP`: Corporate Involvement Opportunities
 * `CT`: Contact Info  
-* `OT`: Other  
+* `OT`: Other  (Currently unused)
 
-**text**: A text field that contains the actual text for display (rendered using Markdown).   
+**text**: Text Field. The actual text for the section. Markdown format is used to get stylized text in pages.     
