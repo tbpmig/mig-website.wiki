@@ -166,8 +166,11 @@ Contains information on the format of the interview and also on how it went.
 
 ### Custom Methods
 `+get_company_interview_experience(Company, job_type=None)`: Returns a 3-tuple with the number of experience ratings (Positive, Neutral, Negative) for a particular company. If job_type is specified, only the Interview objects for that `JobType` are considered. If the query is empty or the number of ratings is less than _3_, it returns `None`.  
+
 `+get_company_interview_difficulty(Company, job_type=None)`: Returns the average difficulty of interviews for a particular company. If `job_type `is specified, only the `Interview `objects for that `JobType` are considered. If the query is empty or the number of reviews is less than _3_, it returns `None`.  
+
 `+get_company_interview_outcomes(Company, job_type=None)`: Returns a 3-tuple with the number of outcomes (Not offered, Declined offer, Accepted Offer) for a particular company. If `job_type `is specified, only the `Interview` objects for that `JobType `are considered. If the query is empty or the number of reviews is less than _3_, it returns `None`.  
+
 `+get_company_interviews(Company, job_type=None)`: Returns a queryset of `Interview `objects for a particular company. If `job_type `is specified, only the `Interview `objects for that `JobType `are considered. If the query is empty or the number of reviews is less than _3_, it returns `None`.  
 
 ## InterviewQuestion
@@ -179,11 +182,12 @@ Contains information on the format of the interview and also on how it went.
 * `B`: Behavioral  
 * `T`: Technical 
 * `O`: Both/Other  
-### Custom Methods
+
+### Custom Methods  
 `+get_questions(**kwargs)`: Returns a queryset of `InterviewQuestions `for the particular `Company`, question type, and/or `JobType`.  
 
 ## JobExperience
-Subclass of EmploymentExperienceBase
+Subclass of `EmploymentExperienceBase`
 ### Attributes
 **years**: `PositiveSmallIntegerField`. If the review is for an internship then the years in school, if for a full-time, then the years at the company at time of review submission.  
 **overall_rating**: Choice Field (Positive, Neutral, Negative). A trinary rating of the company experience.  
