@@ -163,3 +163,35 @@ Contains information on the format of the interview and also on how it went.
 
 **job_type**: Reference to `JobType `object. The type of job being interviewed for.  
 **comments**: Text Field. Any comments about the process (optional).
+
+### Custom Methods
+`+get_company_interview_experience(Company, job_type=None)`: Returns a 3-tuple with the number of experience ratings (Positive, Neutral, Negative) for a particular company. If job_type is specified, only the Interview objects for that `JobType` are considered. If the query is empty or the number of ratings is less than _3_, it returns `None`.  
+`+get_company_interview_difficulty(Company, job_type=None)`: Returns the average difficulty of interviews for a particular company. If `job_type `is specified, only the `Interview `objects for that `JobType` are considered. If the query is empty or the number of reviews is less than _3_, it returns `None`.  
+`+get_company_interview_outcomes(Company, job_type=None)`: Returns a 3-tuple with the number of outcomes (Not offered, Declined offer, Accepted Offer) for a particular company. If `job_type `is specified, only the `Interview` objects for that `JobType `are considered. If the query is empty or the number of reviews is less than _3_, it returns `None`.  
+`+get_company_interviews(Company, job_type=None)`: Returns a queryset of `Interview `objects for a particular company. If `job_type `is specified, only the `Interview `objects for that `JobType `are considered. If the query is empty or the number of reviews is less than _3_, it returns `None`.  
+
+## InterviewQuestion
+###Attributes
+**job_type**: A reference to a `JobType `object. The type of job the interview question was for.  
+**company**: A reference to a `Company `object. The company the interview was for.
+**question**: Text Field. The question asked.  
+**question_type**: Choice Field. The type of question asked.  
+* `B`: Behavioral  
+* `T`: Technical 
+* `O`: Both/Other  
+### Custom Methods
+`+get_questions(**kwargs)`: Returns a queryset of `InterviewQuestions `for the particular `Company`, question type, and/or `JobType`.  
+
+## JobExperience
+Subclass of EmploymentExperienceBase
+### Attributes
+**years**: `PositiveSmallIntegerField`. If the review is for an internship then the years in school, if for a full-time, then the years at the company at time of review submission.  
+**overall_rating**: Choice Field (Positive, Neutral, Negative). A trinary rating of the company experience.  
+* `+`: Positive   
+* `N`: Neutral    
+* `-`: Negative  
+
+###Methods
+`+get_company_rating(Company,**kwargs)`: Returns a 3-tuple with the number of ratings (Positive, Neutral, Negative) for a particular `Company `and the provided filtering options in kwargs. If the query is empty or the number of reviews is less than _3_, it returns `None`.  
+
+`+get_company_comments(Company, **kwargs)`: Returns a value queryset of the `JobExperience `objects submitted for a particular company and the provided filtering options. If the query is empty or the number of reviews is less than _3_, it returns `None`. Additionally, for each object returned, it attempts to include as much information as possible. It adds attributes until the combination of attributes, if searched would result in too small a sample (fewer than _3 _results). It adds attributes in the order: `job_type`, `major`, `highest_degree`, `years`, `region`.
