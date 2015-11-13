@@ -187,7 +187,7 @@ Contains information on the format of the interview and also on how it went.
 * `O`: Both/Other  
 
 ### Custom Methods  
-> (UNDER CONSTRUCTION)
+> (UNDER CONSTRUCTION)  
 `+get_questions(**kwargs)`: Returns a queryset of `InterviewQuestions `for the particular `Company`, question type, and/or `JobType`.  
 
 ## JobExperience
