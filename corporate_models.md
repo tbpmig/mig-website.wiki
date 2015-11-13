@@ -167,13 +167,13 @@ Contains information on the format of the interview and also on how it went.
 **comments**: Text Field. Any comments about the process (optional).
 
 ### Custom Methods 
-> (UNDER CONSTRUCTION)
+> (UNDER CONSTRUCTION)  
 `+get_company_interview_experience(Company, job_type=None)`: Returns a 3-tuple with the number of experience ratings (Positive, Neutral, Negative) for a particular company. If job_type is specified, only the Interview objects for that `JobType` are considered. If the query is empty or the number of ratings is less than _3_, it returns `None`.  
-
+>
 `+get_company_interview_difficulty(Company, job_type=None)`: Returns the average difficulty of interviews for a particular company. If `job_type `is specified, only the `Interview `objects for that `JobType` are considered. If the query is empty or the number of reviews is less than _3_, it returns `None`.  
-
+>
 `+get_company_interview_outcomes(Company, job_type=None)`: Returns a 3-tuple with the number of outcomes (Not offered, Declined offer, Accepted Offer) for a particular company. If `job_type `is specified, only the `Interview` objects for that `JobType `are considered. If the query is empty or the number of reviews is less than _3_, it returns `None`.  
-
+>
 `+get_company_interviews(Company, job_type=None)`: Returns a queryset of `Interview `objects for a particular company. If `job_type `is specified, only the `Interview `objects for that `JobType `are considered. If the query is empty or the number of reviews is less than _3_, it returns `None`.  
 
 ## InterviewQuestion
@@ -200,9 +200,9 @@ Subclass of `EmploymentExperienceBase`
 * `-`: Negative  
 
 ###Methods
-> (UNDER CONSTRUCTION)
+> (UNDER CONSTRUCTION)  
 `+get_company_rating(Company,**kwargs)`: Returns a 3-tuple with the number of ratings (Positive, Neutral, Negative) for a particular `Company `and the provided filtering options in kwargs. If the query is empty or the number of reviews is less than _3_, it returns `None`.  
-
+>
 `+get_company_comments(Company, **kwargs)`: Returns a value queryset of the `JobExperience `objects submitted for a particular company and the provided filtering options. If the query is empty or the number of reviews is less than _3_, it returns `None`. Additionally, for each object returned, it attempts to include as much information as possible. It adds attributes until the combination of attributes, if searched would result in too small a sample (fewer than _3 _results). It adds attributes in the order: `job_type`, `major`, `highest_degree`, `years`, `region`.
 
 ## JobField
@@ -258,6 +258,6 @@ Subclass of `EmploymentExperienceBase`
 **signing_bonus**: `SmallPositiveIntegerField`. The offer’s one time signing bonus (USD).  
 
 ### Custom Methods
-> (UNDER CONSTRUCTION)
+> (UNDER CONSTRUCTION)   
 `+get_salary_data(**kwargs)`
 Returns a dictionary with statistical data on salary, vacation days, and signing bonus for the given query (`Company`, `Major`, etc.). If the query is empty or the number of reviews is less than _3_, it returns None. The dictionary entries are `avg_salary`, `avg_number_of_vacation_days`, `min_signing_bonus`, `max_salary`, etc. 
