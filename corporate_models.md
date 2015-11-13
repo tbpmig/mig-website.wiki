@@ -199,3 +199,47 @@ Subclass of `EmploymentExperienceBase`
 `+get_company_rating(Company,**kwargs)`: Returns a 3-tuple with the number of ratings (Positive, Neutral, Negative) for a particular `Company `and the provided filtering options in kwargs. If the query is empty or the number of reviews is less than _3_, it returns `None`.  
 
 `+get_company_comments(Company, **kwargs)`: Returns a value queryset of the `JobExperience `objects submitted for a particular company and the provided filtering options. If the query is empty or the number of reviews is less than _3_, it returns `None`. Additionally, for each object returned, it attempts to include as much information as possible. It adds attributes until the combination of attributes, if searched would result in too small a sample (fewer than _3 _results). It adds attributes in the order: `job_type`, `major`, `highest_degree`, `years`, `region`.
+
+## JobField
+These represent the different industries a company may be part of. This is mostly defined by how other models interact with it.
+### Attributes
+**name**: Character Field. Maximum Length: 256. Represents the name of the industry (Energy, Automotive, Medical Device, etc.).  
+**majors**: Multiple reference to [[Major|mig_main_models]] object. The majors ordinarily hired in the industry.  
+
+### Custom Methods
+None.
+
+
+## JobType
+These will be created outside of the website work flow and will be predefined to include internships, co-ops, leadership development programs/rotational programs (e.g. Edison, WERLD, FCG), contract/agency, direct hire (default full-time).
+
+### Attributes
+**name**: Character Field. Maximum Length 256. The name of the job type.  
+**is_full_time**: Boolean Field. True if the job is full time, false if it is temporary (internship, etc.)  
+
+### Custom Methods
+None.
+
+
+## MemberContact
+Subclass of `CompanyContact`. Overrides the instance methods to work with [[MemberProfile|mig_main_model]]s.
+
+### Attributes
+**member**: Reference to [[MemberProfile|mig_main_model]] object. The member profile of this contact.  
+
+### Custom Methods
+None other than interface implementation.
+
+
+## NonMemberContact
+Subclass of `CompanyContact`. Overrides the instance methods to work without [[MemberProfile|mig_main_model]]s.
+
+### Attributes
+**name**: Character Field. Maximum Length 256. The full name of the contact.  
+**email**: Email Field. The email of the contact (optional).  
+**phone**: US Phone number field. The phone number of the contact (optional).  
+**short_bio**: Text Field. The bio of the contact (optional).  
+**Initiating_chapter**: Reference to [[TBPChapter|mig_main_model]] object (optional). The chapter the contact was initiated in if a member at another chapter.  
+
+### Custom Methods
+None other than interface implementation.
