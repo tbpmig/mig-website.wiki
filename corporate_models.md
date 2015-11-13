@@ -243,3 +243,15 @@ Subclass of `CompanyContact`. Overrides the instance methods to work without [[M
 
 ### Custom Methods
 None other than interface implementation.
+
+
+## OfferDetails
+Subclass of `EmploymentExperienceBase`
+### Attributes
+**salary**: `SmallPositiveIntegerField`. The offer’s starting monthly salary (USD).  
+**number_of_vacation_days**: `SmallPositiveIntegerField`. The number of yearly vacation days included with the offer, do not include sick/personal business days unless they can be freely used for vacation.  
+**signing_bonus**: `SmallPositiveIntegerField`. The offer’s one time signing bonus (USD).  
+
+### Custom Methods
+`+get_salary_data(**kwargs)`
+Returns a dictionary with statistical data on salary, vacation days, and signing bonus for the given query (`Company`, `Major`, etc.). If the query is empty or the number of reviews is less than _3_, it returns None. The dictionary entries are `avg_salary`, `avg_number_of_vacation_days`, `min_signing_bonus`, `max_salary`, etc. 
