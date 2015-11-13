@@ -110,3 +110,56 @@ Abstract Base Class consolidating the common attributes for different experience
 ### Custom Methods
 None.
     
+
+## Interview
+An interview review provided for the internal 'glass door'.  
+
+Contains information on the format of the interview and also on how it went.
+
+### Attributes
+**company**: Reference to `Company `object. The company the interview was for.  
+**experience**: A choice field. Overall the interview was    
+* `+`: Positive  
+* `N`: Neutral  
+* `-`: Negative  
+
+**difficulty**: A choice field. The interview was 
+* `1`: 1 Easy  
+* `2`: 2  
+* `3`: 3 Average Difficulty  
+* `4`: 4  
+* `5`: 5 Hard
+  
+**outcome**: A choice field. (optional) The result of the interview was
+* `N`: Not Offered  
+* `D`: Declined Offer  
+* `A`: 3 Accepted Offer 
+
+**how_connected**: A choice field. How the interviewee applied or got the interview 
+* `STCF`: SWE/TBP Career Fair  
+* `OCF`: Other Career Fair  
+* `WEB`: Online Only
+* `P`: Personal Contact
+* `INT`: Internship/Co-op Conversion
+
+**interview_form**: A choice field. How the interview was conducted {phone, 1:1, panel, group}.
+* `F`: Phone  
+* `1`: One-on-one  
+* `P`: Panel  
+* `G`: Group  
+
+**interview_type**: A choice field. What type of interview 
+* `B`: Behavioral  
+* `T`: Technical    
+* `+`: Both  
+* `O`: Other  
+
+**job_title**: Character field. Maximum length 256. The title of the job being applied for.  
+**location**: A choice field. Where the interview took place 
+* `P`: Phone  
+* `S`: On-site  
+* `C`: On-campus  
+* `O`: Other  
+
+**job_type**: Reference to `JobType `object. The type of job being interviewed for.  
+**comments**: Text Field. Any comments about the process (optional).
