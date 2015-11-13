@@ -103,9 +103,10 @@ Abstract Base Class consolidating the common attributes for different experience
 * `IN`: International  
 
 **job_type**: A reference to a `JobType `object. The type of job the experience was for.  
-**company**: A reference to a `Company `object. The company the experience was for.
-**major**: A reference to a [[Major|mig_main_models]] object. The major of the reviewer.
-**commentary**: Text Field. The commentary associated with the review (optional).
+**company**: A reference to a `Company `object. The company the experience was for.  
+**major**: A reference to a [[Major|mig_main_models]] object. The major of the reviewer.  
+**commentary**: Text Field. The commentary associated with the review (optional).  
+
 ### Custom Methods
 None.
     
