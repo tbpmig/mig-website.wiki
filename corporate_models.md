@@ -83,4 +83,29 @@ N/A
 * `CT`: Contact Info  
 * `OT`: Other  (Currently unused)
 
-**text**: Text Field. The actual text for the section. Markdown format is used to get stylized text in pages.     
+**text**: Text Field. The actual text for the section. Markdown format is used to get stylized text in pages. 
+
+## EmploymentExperienceBase
+Abstract Base Class consolidating the common attributes for different experience types.
+### Attributes
+**highest_degree**: Choice Field. The highest degree held by the reviewer.  
+* `N`: None  
+* `B`: Bachelors  
+* `M`: Masters  
+* `D`: Doctorate  
+
+**region**: Choice Field (Northeast, Northwest, Southeast, Midwest, Southwest, International). The region where the job/offer was located.
+* `NE`: Northeast  
+* `NW`: Northwest  
+* `SE`: Southeast  
+* `MW`: Midwest  
+* `SW`: Southwest  
+* `IN`: International  
+
+**job_type**: A reference to a `JobType `object. The type of job the experience was for.  
+**company**: A reference to a `Company `object. The company the experience was for.
+**major**: A reference to a [[Major|mig_main_models]] object. The major of the reviewer.
+**commentary**: Text Field. The commentary associated with the review (optional).
+### Custom Methods
+None.
+    
