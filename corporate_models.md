@@ -2,6 +2,8 @@
 
 Contains the model classes associated with the corporate module
 
+_Up-to-date as of 19 Sept 2015 commit "Finished email companies widget"_
+
 ## Company
 Instances of this class represent companies.  Company is a building block model defined by how other models interact with it. 
 ### Attributes
