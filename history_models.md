@@ -37,6 +37,8 @@
 
 ## Policy
 >(Under Construction)  
+These are individual items of policy that have been adopted by some part of the chapter authorized to do so. The binding language is that which is contained in the language attribute, and influenced by the meta-data options. There are additional meta-data points that clarify who the policy effects, what it is regarding, and if it is active, that allow for searching, filtering, etc.
+> 
 ### Attributes
 **adopted_by**: Choice Field. Who adopted the policy  
 * `A`: Advisory Board  
